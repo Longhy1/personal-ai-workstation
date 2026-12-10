@@ -1,9 +1,15 @@
 import os
 from dotenv import load_dotenv
+from src.exceptions import APIKeyError
 
 load_dotenv()
 
-DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
+def get_api_key() -> str:
+	api_key = os.getenv("DEEPSEEK_API_KEY")
 
-if not DEEPSEEK_API_KEY:
-	print("警告：DEPSEEK_API_Key没有配置。")
+	if not api_key:
+		raise APIKeyError(
+			"DEEPSEEK_API_KEY 没有配置，请检查 .env 文件"
+		)
+
+	return api_key
